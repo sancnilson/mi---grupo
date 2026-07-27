@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Únete al grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<!-- ============================================================
+     Este archivo YA tiene tu link de WhatsApp puesto. No necesitas
+     editar nada más. Solo publícalo siguiendo las instrucciones del chat.
+     ============================================================ -->
+<body>
+
+  <main class="card">
+    <div class="chat-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+        <path d="M16 2C8.3 2 2 8.1 2 15.6c0 2.7.8 5.2 2.1 7.3L2 30l7.4-2c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.1 14-13.6S23.7 2 16 2Z" fill="#25D366"/>
+        <path d="M11.4 9.9c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .8.6.3.7 1 2.3 1.1 2.4.1.2.2.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.5.2.6.4.1.2.1 1-.3 2-.4 1-1.9 1.9-2.7 2-.7.1-1.6.2-5.1-1.1-4.3-1.6-7-6-7.3-6.3-.2-.3-1.8-2.4-1.8-4.5s1.1-3.2 1.5-3.6Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">Registro confirmado</p>
+    <h1>Ya casi estás dentro <span class="wave">👋</span></h1>
+    <p class="sub">Toca el botón para entrar al grupo de WhatsApp. Del otro lado ya te estamos esperando.</p>
+
+    <a id="joinBtn" class="join-btn" href="https://chat.whatsapp.com/Eu59s978H0KBmySqb4r9hZ?s=sw&p=i&ilr=2&amv=0" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.5 2 2 6.4 2 11.8c0 2 .6 3.9 1.6 5.5L2 22l4.9-1.5c1.6.9 3.3 1.4 5.1 1.4 5.5 0 10-4.4 10-9.8S17.5 2 12 2Zm5.8 14c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-3.6-.8-3-1.1-4.9-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.7.8 1.8.1.1.1.3 0 .5-.1.1-.1.2-.3.4-.1.1-.3.3-.4.4-.1.1-.3.3-.1.6.1.3.7 1.1 1.5 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1.1-.1.6-.7.8-1 .2-.3.4-.2.6-.1.2.1 1.4.7 1.7.8.2.1.4.2.4.3.1.2.1.7-.1 1.4Z"/></svg>
+      Unirme al grupo
+    </a>
+
+    <p class="hint">Se abre en WhatsApp automáticamente</p>
+
+    <div class="rule"></div>
+
+    <details class="script">
+      <summary>Ver mensaje de presentación sugerido</summary>
+      <div class="script-body">
+        <p id="scriptText">¡Hola a todos! 👋 Soy <b>[TU NOMBRE]</b>. Me uní al grupo a través del formulario. ¡Un gusto estar aquí!</p>
+        <button id="copyBtn" class="copy-btn" type="button">Copiar mensaje</button>
+      </div>
+    </details>
+  </main>
+
+<script>
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', () => {
+    const text = document.getElementById('scriptText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      copyBtn.textContent = '¡Copiado!';
+      setTimeout(() => (copyBtn.textContent = 'Copiar mensaje'), 1800);
+    });
+  });
+</script>
+
+<style>
+  :root{
+    --bg: #F4F6F1;
+    --card: #FFFFFF;
+    --ink: #16241C;
+    --muted: #5B6B60;
+    --wa: #25D366;
+    --wa-dark: #1DA851;
+    --line: #E4E9E0;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(600px 300px at 15% 0%, rgba(37,211,102,0.10), transparent 60%),
+      radial-gradient(500px 260px at 100% 100%, rgba(37,211,102,0.08), transparent 55%),
+      var(--bg);
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    padding:24px;
+  }
+  .card{
+    width:100%;
+    max-width:420px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:38px 32px 30px;
+    text-align:center;
+    box-shadow:0 30px 60px -30px rgba(22,36,28,0.25);
+  }
+  .chat-mark{
+    width:56px;height:56px;
+    margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    background:#EDF9F0;
+    border-radius:16px;
+  }
+  .eyebrow{
+    margin:0 0 6px;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--wa-dark);
+    font-weight:700;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:28px;
+    line-height:1.15;
+    margin:0 0 10px;
+  }
+  .wave{display:inline-block; animation: wave 2.2s ease-in-out infinite; transform-origin: 70% 70%;}
+  @keyframes wave{
+    0%,60%,100%{transform:rotate(0deg);}
+    10%{transform:rotate(14deg);}
+    20%{transform:rotate(-8deg);}
+    30%{transform:rotate(14deg);}
+    40%{transform:rotate(-4deg);}
+  }
+  .sub{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.55;
+    margin:0 0 26px;
+  }
+  .join-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:15px 20px;
+    background:var(--wa);
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+    font-size:16px;
+    border-radius:14px;
+    box-shadow:0 14px 26px -12px rgba(37,211,102,0.55);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .join-btn:hover{
+    background:var(--wa-dark);
+    transform:translateY(-1px);
+    box-shadow:0 16px 30px -12px rgba(29,168,81,0.6);
+  }
+  .join-btn:active{transform:translateY(0);}
+  .hint{
+    margin:12px 0 0;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .rule{
+    height:1px;
+    background:var(--line);
+    margin:26px 0 18px;
+  }
+  .script{
+    text-align:left;
+  }
+  .script summary{
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+    list-style:none;
+  }
+  .script summary::-webkit-details-marker{display:none;}
+  .script summary::before{
+    content:"+ ";
+    color:var(--wa-dark);
+  }
+  .script[open] summary::before{
+    content:"– ";
+  }
+  .script-body{
+    margin-top:12px;
+    padding:14px 16px;
+    background:#F7FAF6;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .script-body p{
+    margin:0 0 12px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .copy-btn{
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    color:var(--wa-dark);
+    background:#fff;
+    border:1px solid var(--wa);
+    padding:8px 14px;
+    border-radius:9px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .copy-btn:hover{
+    background:var(--wa);
+    color:#fff;
+  }
+  @media (max-width:400px){
+    .card{padding:30px 22px 24px;}
+    h1{font-size:24px;}
+  }
+</style>
+</body>
+</html>
